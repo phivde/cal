@@ -12,7 +12,8 @@ ics_ID = ic_read("https://calendar.google.com/calendar/ical/feh02ejngohcolb0v9eb
 head(ics_ID)
 # Fusion <- result <- bind_rows(ics_M1,ics_M2,ics_ID)
 
-common <- intersect(colnames(ics_M1), colnames(ics_M2),colnames(ics_ID))
+common <- intersect(colnames(ics_M1), colnames(ics_M2))
+common <- intersect(common,colnames(ics_ID))
 Fusion <- rbind(ics_M1[common],ics_M2[common],ics_ID[common])
 # Extrait <- Fusion %>%
 #  filter(grepl('EECKAUT',SUMMARY)) 
