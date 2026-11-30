@@ -9,6 +9,10 @@ on:
 env:
   TZ: "Europe/Paris"
   LOCAL_TIME: "24:00"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
   
 jobs:
   run-r-script:
@@ -49,4 +53,5 @@ jobs:
           git config --global user.email "github-actions[bot]@://github.com"
           git add -A
           git commit -m "Mise à jour automatique du calendrier [skip ci]" || echo "Aucun changement à valider"
+          git pull --rebase origin "$GITHUB_REF_NAME"
           git push
