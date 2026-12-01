@@ -14,7 +14,7 @@ head(ics_M2)
 ics_ID = ic_read("https://calendar.google.com/calendar/ical/feh02ejngohcolb0v9ebg3ur5o%40group.calendar.google.com/public/basic.ics")
 head(ics_ID)
 Fusion <- bind_rows(ics_M1,ics_M2,ics_ID)
-Extrait <- subset(Fusion,grepl('P.VANDEN',SUMMARY)) 
+Extrait <- subset(Fusion,grepl('VANDEN-EE',SUMMARY)) 
 Extrait
 
 # Ecriture du fichier filtré
